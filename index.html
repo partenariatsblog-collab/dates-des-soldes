@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dates des soldes d'hiver et d'été : le calcul pour chaque année</title>
+<meta name="description" content="Quand commencent les soldes ? Les dates des soldes d'hiver et d'été calculées pour n'importe quelle année, selon la règle nationale, avec le compte à rebours.">
+<link rel="canonical" href="https://partenariatsblog-collab.github.io/dates-des-soldes/">
+<style>
+body{margin:0;background:#111;color:#fff;font:16px/1.6 Futura,"Century Gothic","Trebuchet MS",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:40px 20px 70px}
+h1{font-size:3rem;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.02em}
+h1 em{font-style:normal;background:#ff2d55;padding:0 8px}
+.annee{margin:26px 0;display:flex;gap:10px;align-items:center}
+.annee button{background:#fff;color:#111;border:0;width:38px;height:38px;font-size:1.3rem;cursor:pointer}
+.annee b{font-size:1.8rem;min-width:80px;text-align:center}
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.carte{background:#1f1f1f;padding:22px;border-left:6px solid #ff2d55}
+.carte.ete{border-left-color:#ffcc00}
+.carte h2{margin:0;font-size:1rem;letter-spacing:.2em;text-transform:uppercase;color:#aaa}
+.carte .d{font-size:1.7rem;font-weight:700;margin:8px 0 2px}
+.carte small{color:#aaa}
+.txt{margin-top:40px;color:#ddd}
+.txt h3{color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:1rem;margin-top:30px}
+a{color:#ffcc00}
+@media(max-width:700px){.cartes{grid-template-columns:1fr}h1{font-size:2.2rem}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Les <em>soldes</em>, c'est quand ?</h1>
+<div class="annee"><button id="m" aria-label="Année précédente">‹</button><b id="a"></b><button id="p" aria-label="Année suivante">›</button></div>
+<div class="cartes">
+<div class="carte"><h2>Soldes d'hiver</h2><div class="d" id="h"></div><small id="hf"></small></div>
+<div class="carte ete"><h2>Soldes d'été</h2><div class="d" id="e"></div><small id="ef"></small></div>
+</div>
+<p id="rebours" style="margin-top:18px;color:#ffcc00"></p>
+<div class="txt">
+<h3>La règle nationale</h3>
+<p>En France métropolitaine, les soldes d'hiver commencent le deuxième mercredi de janvier à 8 heures, avancés au premier mercredi lorsque le deuxième tombe après le 12 janvier. Les soldes d'été commencent le dernier mercredi de juin, avancés à l'avant-dernier lorsque le dernier tombe après le 28 juin. Chaque période dure quatre semaines. Certains départements frontaliers et les territoires d'outre-mer appliquent des dates particulières.</p>
+<h3>Ce que les soldes autorisent</h3>
+<p>Pendant les soldes, et seulement pendant ces périodes, un commerçant peut vendre à perte des articles proposés à la vente depuis au moins un mois. Les articles soldés bénéficient des mêmes garanties que les autres : un défaut se signale et se fait réparer ou rembourser, soldes ou pas.</p>
+<h3>Préparer sa liste</h3>
+<p>La meilleure astuce reste de repérer avant le premier jour les pièces qui manquent vraiment à sa garde-robe, plutôt que de se laisser guider par les pourcentages. Pour trouver des idées de pièces intemporelles et de looks à composer, le magazine <a href="https://madame-a-paris.fr/">Madame à Paris, mode et beauté à la parisienne</a> publie régulièrement ses sélections.</p>
+</div>
+</div>
+<script>
+const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function mercredis(y,m){const r=[];for(let d=1;d<=31;d++){const x=new Date(y,m,d);if(x.getMonth()!==m)break;if(x.getDay()===3)r.push(x);}return r;}
+function hiver(y){const w=mercredis(y,0);return w[1].getDate()>12?w[0]:w[1];}
+function ete(y){const w=mercredis(y,5),l=w[w.length-1];return l.getDate()>28?w[w.length-2]:l;}
+let Y=new Date().getFullYear();
+function go(){document.getElementById('a').textContent=Y;const h=hiver(Y),e=ete(Y),hf=new Date(h),ef=new Date(e);hf.setDate(hf.getDate()+27);ef.setDate(ef.getDate()+27);
+document.getElementById('h').textContent=fmt(h);document.getElementById('hf').textContent='jusqu\'au '+fmt(hf);document.getElementById('e').textContent=fmt(e);document.getElementById('ef').textContent='jusqu\'au '+fmt(ef);
+const now=new Date(),next=[hiver(now.getFullYear()),ete(now.getFullYear()),hiver(now.getFullYear()+1)].find(d=>{d.setHours(8);return d>now;});
+document.getElementById('rebours').textContent='Prochaines soldes dans '+Math.ceil((next-now)/864e5)+' jours.';}
+document.getElementById('m').onclick=()=>{Y--;go();};document.getElementById('p').onclick=()=>{Y++;go();};go();
+</script>
+</body></html>
